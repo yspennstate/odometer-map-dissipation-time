@@ -1,0 +1,549 @@
+\documentclass[11pt,reqno]{amsart}
+\pdfgentounicode=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{longtable}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{microtype}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+\raggedbottom
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\pagestyle{plain}
+
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Ek}{\mathsf E}
+\newcommand{\nt}[1]{\phantomsection\label{nt:#1}}
+\newcommand{\ntp}[1]{\hyperref[nt:#1]{p.~\pageref*{nt:#1}}}
+
+\hypersetup{pdftitle={An upper bound for the dissipation time of a planar adding machine},pdfauthor={Yitzchak Shmalo}}
+\title[Dissipation time of a planar adding machine]{An upper bound for the dissipation time\\ of a planar adding machine}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\subjclass[2020]{Primary 37A30, 76F25. Secondary 35Q49, 37A25}
+\keywords{Dissipation time, enhanced dissipation, adding machine, incompressible transport}
+\begin{document}
+\begin{abstract}
+We consider the area-preserving map of the two-torus which is given by an explicit rule on binary digits, is isomorphic to the dyadic adding machine and has derivative \(\operatorname{diag}(2,1/2)\) almost everywhere. A heat pulse \(e^{\kappa\Delta}\) is applied after each step. We prove that the dissipation time is at most \(C_\eta\kappa^{-29/36}\log^{14/9}(e/\kappa)\). The previous upper bound was of order \(\kappa^{-5/6}\log^{1/3}(e/\kappa)\). The proof pairs a slowly decaying mode with a single test function supported on thin strips and shows that the spectral measure of this function does not concentrate.
+\end{abstract}
+\maketitle
+\pagestyle{plain}
+
+\section{Introduction}\label{sec:intro}
+
+This note proves that the dissipation time of the planar adding machine of \cite{S}, with a heat pulse of strength \(\kappa\) after each step, is at most a constant times \(\kappa^{-29/36}\log^{14/9}(e/\kappa)\).
+
+\phantomsection\label{nt:T}Let \(\T^2=\mathbb R^2/\Z^2\) with Lebesgue measure, and let \(T\) be the planar adding machine of \cite[Theorem~12.1]{S}. It is the time-one map of a time-periodic divergence-free velocity with values in every \(W^{1,p}\), \(p<\infty\); it preserves area, it is measurably isomorphic to the dyadic adding machine, and \(DT=\operatorname{diag}(2,1/2)\) almost everywhere. The rule defining \(T\) is recalled in Section~\ref{sec:map}. \phantomsection\label{nt:ops}Put
+\[
+ Uf=f\circ T,\qquad H=e^{\kappa\Delta},\qquad P=UH,
+\]
+so that \(H\) multiplies the Fourier mode \(\zeta\in\Z^2\) by \(e^{-4\pi^2\kappa|\zeta|^2}\). Let \(L^2_0\) be the space of functions in \(L^2(\T^2)\) of mean zero. \phantomsection\label{nt:tau}For \(0<\eta<1\) the dissipation time is
+\[
+ \tau_T(\eta)=\min\bigl\{n\ge0:\ \|P^n\|_{L^2_0\to L^2_0}\le\eta\bigr\};
+\]
+see \cite{FNW} for dissipation times of noisy maps. It is known that
+\[
+ c_\eta\kappa^{-1/2}\le\tau_T(\eta)\le C_\eta\kappa^{-5/6}\log^{1/3}(e/\kappa)
+ \qquad(0<\kappa<1/2),
+\]
+where the lower bound is \cite[Corollary~13.2]{S} and the upper bound is \cite[Theorem~13.3]{S}.
+
+\begin{theorem}\label{thm:main}
+Let \(T\) be the planar adding machine of \cite[Theorem~12.1]{S} and \(0<\eta<1\). There is a constant \(C_\eta\) such that
+\[
+ \tau_T(\eta)\le C_\eta\,\kappa^{-29/36}\log^{14/9}(e/\kappa)
+ \qquad(0<\kappa<1/2).
+\]
+\end{theorem}
+
+The gain over \(\kappa^{-5/6}\) is a factor \(\kappa^{1/36}\), at the price of a larger power of the logarithm, so it concerns only very small \(\kappa\). We do not determine the order of \(\tau_T(\eta)\); this and other questions are discussed in Section~\ref{sec:open}.
+
+The proof of \cite[Theorem~13.3]{S} averages a jump seminorm over a full period of the clock of the adding machine. Here no time average of that kind is used. If \(\|P^N\|>\eta\), there is an approximate eigenfunction \(f\) of \(U\) which is close to a smooth function, and most of \(f\) is shown to sit on a single character \(\chi_0\) of a finite quotient of the clock. We pair \(f\) with one test function \(w\), supported on two families of thin strips, which sees \(\chi_0\) but hardly sees smooth functions. The remaining part of \(f\) is controlled by the spectral measure of \(w\), which has little mass near any point of the circle because the orbit of a point visits the support of \(w\) rarely. For the characters of low order this rests on a property of the digit rule: at every phase of the clock, a fixed proportion of the digits which carry the clock lie in each of the two coordinates (Lemma~\ref{lem:W}).
+
+\subsection*{Conventions}
+\phantomsection\label{nt:conv}Norms \(\|\cdot\|\) without a subscript are those of \(L^2(\T^2)\), and \(\langle f,g\rangle=\int f\bar g\). The Lebesgue measure of a set \(E\) is \(|E|\) and its indicator is \(\ind_E\). Logarithms written \(\log\) are natural. Identities between sets and between points hold up to null sets.
+
+\section{The map and its clock}\label{sec:map}
+
+\subsection{The rule}
+\phantomsection\label{nt:digits}Write a point \(\omega=(x,y)\) with \(x=.x_1x_2\cdots\) and \(y=.y_1y_2\cdots\) in base two. The digits are independent fair bits. We use \(x_d,y_d\) also as names of the \emph{positions} which hold these bits, and call \(d\) the depth. \phantomsection\label{nt:z}Number the positions as
+\[
+ (z_1,z_2,z_3,\ldots)=(x_1,x_2,x_4,x_3,y_1,y_2,y_3,y_4,x_5,y_5,x_6,y_6,\ldots).
+\]
+Thus for \(n\ge9\) the position \(z_n\) has depth \(\lceil n/2\rceil\), and it is an \(x\)-position for odd \(n\) and a \(y\)-position for even \(n\). For \(m\ge4\) the positions of depth at most \(m\) are exactly \(z_1,\ldots,z_{2m}\). We write \(z_n(\omega)\) for the bit of \(\omega\) at \(z_n\).
+
+\phantomsection\label{nt:level}Set \(\ell_n=2^{n-1}\). One application of \(T\), called a \emph{round}, begins with the baker step
+\[
+ x'_i=x_{i+1},\qquad y'_1=x_1,\qquad y'_{i+1}=y_i .
+\]
+Then the levels \(n=1,2,\ldots\) are performed in turn. Level \(n\) consists of the exchange
+\[
+ (x_i,y_i)\longmapsto(1-y_i,x_i),\qquad \ell_n\le i<2\ell_n,
+\]
+followed, when \(n\ge4\), by the complementation of the bit at \(z_n\) (the \emph{flip} of level \(n\)). One continues to level \(n+1\) exactly when the bit now at \(z_n\) equals one. We call \(\ell_n\) the \emph{length} of level \(n\). The map so defined is an invertible area-preserving transformation modulo null sets, and almost surely only finitely many levels are performed in a round \cite[Section~12]{S}.
+
+\phantomsection\label{nt:round}Round \(t\in\Z\) is the round which produces \(T^t\omega\) from \(T^{t-1}\omega\), and \emph{time} \(t\) refers to the state \(T^t\omega\). In each round the bit at every position is moved to some position and possibly complemented, and this defines a bijection of the set of all positions. So we may follow a bit, and two different bits never occupy the same position. The depth of \(z_n\) is less than \(2\ell_n=2^n\), so later levels of the same round neither move nor change the bit at \(z_n\): later exchanges act at depths at least \(2^n\), and later flips act at other positions. Consequently level \(n+1\) is performed in round \(t\) if and only if
+\[
+ z_1(T^t\omega)=\cdots=z_n(T^t\omega)=1 .
+\]
+\phantomsection\label{nt:An}Hence the set
+\[
+ A_n=\{z_1=\cdots=z_n=1\},\qquad |A_n|=2^{-n},
+\]
+consists of the states reached by a round which performed level \(n+1\).
+
+\subsection{Moving lists}
+\phantomsection\label{nt:W}For a power of two \(Q\) and \(0\le\varphi<Q\) let
+\[
+ W_Q(\varphi)=\{x_1,\ldots,x_{2Q-1-\varphi},\ y_1,\ldots,y_{Q-1+\varphi}\}.
+\]
+We call a set of consecutive rounds, numbered from \(1\), \emph{\(Q\)-regular} if for every power of two \(S\le Q\) the level of length \(S\) is performed in round \(t\) exactly when \(S\) divides \(t\). We note for later use that
+\begin{equation}\label{eq:zmem}
+ z_m\in W_{2^{m-3}}(0)\qquad(m\ge4).
+\end{equation}
+Indeed \(z_4=x_3\in W_2(0)\), \(z_5=y_1\in W_4(0)\), and for \(m\ge6\) the depth of \(z_m\) is at most \(2^{m-3}-1\).
+
+\begin{lemma}\label{lem:list}
+In \(Q\)-regular rounds, round \(t\) carries the positions of \(W_Q((t-1)\bmod Q)\) onto those of \(W_Q(t\bmod Q)\). On these positions the movement, and the complementations made by exchanges, depend only on \(t\bmod Q\).
+\end{lemma}
+\begin{proof}
+Put \(j=(t-1)\bmod Q\). The baker step maps \(W_Q(j)\) onto \(\{x_1,\ldots,x_{2Q-2-j},y_1,\ldots,y_{Q+j}\}\). A level of length \(S<Q\) exchanges \(x_i\) and \(y_i\) for \(S\le i<2S\), where \(2S\le Q\). Since \(2Q-2-j\ge Q-1\) and \(Q+j\ge Q\), it preserves this set. If \(j<Q-1\), this set is \(W_Q(j+1)\), the level of length \(Q\) is not performed, and longer levels act at depths at least \(2Q\), beyond the set. If \(j=Q-1\), the set is \(\{x_1,\ldots,x_{Q-1},y_1,\ldots,y_{2Q-1}\}\), and the level of length \(Q\) is performed. It sends \(y_Q,\ldots,y_{2Q-1}\) to \(x_Q,\ldots,x_{2Q-1}\), which gives \(W_Q(0)\). Longer levels again act beyond the set.
+\end{proof}
+
+The next two lemmas and Lemma~\ref{lem:schedule} give, in the form needed here, the transport rule of \cite[Section~12]{S} and \cite[Lemma~12.2]{S}.
+
+\begin{lemma}\label{lem:return}
+Suppose that rounds \(t\ge1\) are \(Q\)-regular and that the flips are omitted. Then a bit which is at a position of \(W_Q(0)\) at time \(0\) is at the same position, with the same value, at time \(4Q\).
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:list} the bit stays at depths less than \(2Q\), so we may suppose that no level longer than \(Q\) is ever performed. Then the rule of round \(t\) depends only on \(t\bmod Q\). Call \(x_1\), and \(y_{S-1}\) for the powers of two \(2\le S\le Q\), the \emph{markers}.
+
+\smallskip\noindent\emph{A bit at a marker at any time \(s\ge0\) is there again, with the same value, at time \(s+4Q\).} A bit at \(x_1\) is carried by the baker step to \(y_1\) and by level \(1\) back to \(x_1\), complemented. So it returns unchanged every two rounds. Consider a bit at \(y_{S-1}\), and let \(s_1\in\{1,\ldots,S\}\) be such that \(s+s_1\) is the first time after \(s\) divisible by \(S\). The bit moves outward, and in round \(s+s_1\) it arrives at \(y_{S-1+s_1}\), where the level of length \(S\) sends it to \(x_{S-1+s_1}\), complemented. It then moves inward. The next round performing this level is \(s+s_1+S\ge s+2s_1\), and the baker step of round \(s+2s_1\) brings the bit to \(x_{S-1}\), outside the depths of this level. Now put \(s_2=(-s_1)\bmod(S/2)\). As \(S/2\) divides \(s+s_1\), the first round from \(s+2s_1\) on which performs the level of length \(S/2\) is \(s+2s_1+s_2\). In that round the bit reaches \(x_{S-1-s_2}\), of depth at least \(S/2\), and is sent to \(y_{S-1-s_2}\) without complementation. It then moves outward, and it is at \(y_{S-1}\) at time \(s+2s_1+2s_2\), before that level is performed again. So after \(2s_1+2s_2\) rounds the bit is back, complemented once. Here \(2s_1+2s_2=S\) if \(s_1\le S/2\) and \(2s_1+2s_2=2S\) if \(s_1>S/2\). In both cases \(S\) divides \(2s_1+2s_2\), so the next excursion has the same \(s_1\). After \(4S\) rounds there have been four or two excursions, and the value is the original one. Since \(4S\) divides \(4Q\), the claim follows.
+
+\smallskip\noindent\emph{Every bit at a position of \(W_Q(0)\) at time \(0\) reaches a marker.} This is clear for \(x_1\) and \(y_1\) (note that \(y_1\in W_Q(0)\) only if \(Q\ge2\)). Let \(S\ge2\) be a power of two. Suppose first that at some time the bit is an \(x\)-bit at a depth in \([S,2S)\), with \(S\le Q\). It moves inward. If the level of length \(S\) exchanges it before it leaves these depths, it becomes a \(y\)-bit at a depth in \([S,2S)\). This cannot happen when \(S=Q\) and the time is \(0\), because the baker step of round \(Q\) has already brought the bit to a depth less than \(Q\). Thus for \(x\)-bits of \(W_Q(0)\) it happens only if \(2S\le Q\). After the exchange the bit moves outward and reaches \(y_{2S-1}\) before the level of length \(S\) is performed again, so it reaches a marker. If it is not exchanged, it arrives at \(x_{S-1}\). The baker steps would now carry it through \(x_{S-1},\ldots,x_{S/2}\) in \(S/2\) consecutive rounds, one of which performs the level of length \(S/2\). In the first such round that level turns the bit outward, and it reaches \(y_{S-1}\) before the level is performed again. Finally, a bit of \(W_Q(0)\) which starts at \(y_i\), \(2\le i\le Q-1\), with \(S\le i<2S\), has \(2S\le Q\). It moves outward and either reaches the marker \(y_{2S-1}\), or is exchanged first into an \(x\)-bit at a depth in \([S,2S)\). In the latter case the argument just given applies, and both of its alternatives end at a marker because \(2S\le Q\).
+
+\smallskip
+To conclude, let the bit at \(z\in W_Q(0)\) at time \(0\) be at a marker \(z'\) at time \(s\). It is at \(z'\) again at time \(s+4Q\), with the value it had at time \(s\). Since the rules are \(Q\)-periodic, the route leading from time \(4Q\) to time \(s+4Q\) is, position by position and complementation by complementation, the route from time \(0\) to time \(s\). Following it backwards from \(z'\) shows that the bit is at \(z\) at time \(4Q\) with its initial value.
+\end{proof}
+
+\begin{lemma}\label{lem:flips}
+Let \(i\ge4\) and suppose that for every \(m\le i\) the rounds performing level \(m\) form one residue class modulo \(\ell_m\), and that round \(0\) performs level \(i\). Let \(Q\) be a power of two with \(4Q\le\ell_i\) and \(z_i\in W_Q(0)\), and let \(0<t\le\ell_i\) be a multiple of \(4Q\). Then the bit which is at \(z_i\) at time \(0\) is at \(z_i\) at time \(t\). It has the same value if \(t<\ell_i\) and the opposite value if \(t=\ell_i\).
+\end{lemma}
+\begin{proof}
+Since round \(0\) performs level \(i\), it performs all lower levels, and for \(m\le i\) level \(m\) is performed in the rounds divisible by \(\ell_m\). In particular the rounds are \(Q\)-regular. Flips change values and not positions. So by Lemma~\ref{lem:return}, and the \(Q\)-periodicity used in its proof, the bit is at \(z_i\) at every multiple of \(4Q\), in particular at time \(t\).
+
+In the rounds \(0<s<t\) no level \(m\ge i\) is performed. Consider a flip of a level \(4\le m<i\) in a round \(0<s\le t\). Then \(\ell_m\) divides \(s\). Later levels of a round neither move nor change the bit at \(z_m\), so this flip affects our bit only if that bit is at \(z_m\) at time \(s\). By \eqref{eq:zmem} and Lemma~\ref{lem:return}, applied with \(2^{m-3}\) in place of \(Q\), the bit which is at \(z_m\) at time \(0\) is at \(z_m\) at every multiple of \(4\cdot2^{m-3}=\ell_m\), hence at time \(s\). It is a different bit from ours, since \(z_m\ne z_i\). So our bit is not at \(z_m\) at time \(s\). Therefore no flip touches it before time \(t\). If \(t=\ell_i\), round \(t\) performs level \(i\), whose flip complements it exactly once; flips of higher levels in that round act at other positions. Without the flips its value at time \(t\) is the initial one, by Lemma~\ref{lem:return}.
+\end{proof}
+
+\subsection{The schedule and the clock}
+
+\begin{lemma}\label{lem:schedule}
+For almost every \(\omega\) and every \(n\), the rounds \(t\in\Z\) performing level \(n\) form one residue class modulo \(\ell_n\), and the value of \(z_n\) after these rounds alternates from one of them to the next.
+\end{lemma}
+\begin{proof}
+We use induction on \(n\). It suffices to prove the alternation, given the residue classes for the levels \(m\le n\): level \(n+1\) is performed in those rounds of level \(n\) after which \(z_n=1\), and these then form one class modulo \(\ell_{n+1}=2\ell_n\). Level \(1\) is performed in every round, and \(x_1\) is complemented each time.
+
+For \(n=2,3\) we have \(z_n=x_{\ell}\) with \(\ell=\ell_n\). Let round \(0\) perform level \(n\). The bit at \(x_\ell\) moves inward, and in round \(\ell/2\), which performs level \(n-1\), it arrives at \(x_{\ell/2}\) and is sent to \(y_{\ell/2}\) without complementation. It moves outward, arrives at \(y_\ell\) in the baker step of round \(\ell\), and level \(n\) sends it to \(x_\ell\), complemented. No level \(n\) or higher occurs in the rounds \(0<s<\ell\), so no flip occurs in them, and flips of round \(\ell\) act at other positions.
+
+For \(n\ge4\) let round \(0\) perform level \(n\). Apply Lemma~\ref{lem:flips} with \(i=n\), \(Q=2^{n-3}\) and \(t=4Q=\ell_n\); the condition \(z_n\in W_Q(0)\) is \eqref{eq:zmem}. The bit at \(z_n\) returns complemented after \(\ell_n\) rounds.
+\end{proof}
+
+\phantomsection\label{nt:clock}Let \(r_n(\omega)\in\{0,\ldots,\ell_n-1\}\) be the time elapsed at time \(0\) since the last round which performed level \(n\). These residues are compatible, and define a dyadic integer \(r(\omega)\) with \(r\equiv r_{n+1}\pmod{2^n}\). Clearly \(r(T\omega)=r(\omega)+1\). From the description of \(A_n\) above,
+\[
+ A_n=\{r\equiv0\ (\mathrm{mod}\ 2^n)\},\qquad T^\rho A_n=\{r\equiv\rho\ (\mathrm{mod}\ 2^n)\}.
+\]
+Hence the sets \(T^\rho A_n\), \(0\le\rho<2^n\), partition \(\T^2\), and \(r\bmod 2^n\) is uniformly distributed. \phantomsection\label{nt:bi}Let \(b_i(r)\in\{0,1\}\) be the binary digit of \(r\) of weight \(2^{i-1}\). If \(t=r(\omega)\bmod 2^{i-1}\), then
+\begin{equation}\label{eq:bit}
+ b_i(r(\omega))=1-z_i(T^{-t}\omega).
+\end{equation}
+Indeed round \(-t\) is the last one which performed level \(i\). If \(z_i=1\) after it, it performed level \(i+1\) and \(r_{i+1}=t\). Otherwise, by the alternation, level \(i+1\) was last performed \(\ell_i\) rounds earlier, and \(r_{i+1}=t+\ell_i\).
+
+\phantomsection\label{nt:Vk}Let \(V_k\) be the space of functions in \(L^2\) of \(r\bmod 2^k\), and \(\Ek_k\) the orthogonal projection onto \(V_k\). The characters \(\chi=\exp(2\pi\mathrm i ar/2^k)\), \(a\bmod 2^k\), form an orthonormal basis of \(V_k\), with \(U\chi=e^{2\pi\mathrm ia/2^k}\chi\). The \emph{order} of \(\chi\) is the order of this root of unity. Put \(\hat f(\chi)=\langle f,\chi\rangle\).
+
+\begin{lemma}\label{lem:C}
+Let \(Q\) be a power of two, \(2^l=4Q\), and let \(i>l\) be such that \(z_i\in W_Q(0)\). Then \(b_i(r)=1-z_i\) on \(A_l\). If \(Q\ge4\), this applies to all \(l<i\le 2Q-2\).
+\end{lemma}
+\begin{proof}
+Let \(\omega\in A_l\) and \(t=r(\omega)\bmod 2^{i-1}\). Since \(i-1\ge l\), \(t\) is a multiple of \(2^l=4Q\). If \(t=0\) the assertion is \eqref{eq:bit}. Let \(t>0\). Since \(W_1(0)=\{z_1\}\) we have \(Q\ge2\), so \(l\ge3\) and \(i\ge4\). Apply Lemma~\ref{lem:flips} to the orbit of \(T^{-t}\omega\): here \(4Q\le 2^{i-1}=\ell_i\) and \(0<t<\ell_i\), so \(z_i(T^{-t}\omega)=z_i(\omega)\), and \eqref{eq:bit} gives the assertion. For the last statement, if \(Q\ge4\) and \(l<i\le 2Q-2\), then \(z_i\) has depth at most \(Q-1\).
+\end{proof}
+
+The identity of Lemma~\ref{lem:C} is used in the proof of \cite[Theorem~13.3]{S} for a shorter range of \(i\); below we need it up to \(2Q-2\).
+
+\section{Two lemmas}\label{sec:two}
+
+\subsection{Both coordinates carry digits of the clock}
+\phantomsection\label{nt:F}For \(j\ge1\) let \(Q\) be the largest power of two with \(4Q-3\le j\), and define
+\[
+ F(j)=\begin{cases}Q-1,&Q\le2,\\ \max\bigl(Q-1,\ \lfloor (j+1)/2\rfloor-2Q\bigr),&Q\ge4.\end{cases}
+\]
+
+\begin{lemma}\label{lem:W}
+One has \(F(j)\ge j/6-1\). For every \(0\le\rho<2^j\), the set \(T^\rho A_j\) is defined by prescribing the bits at \(j\) positions. For each of the two coordinates, at least \(F(j)\) of these positions belong to that coordinate and have depth at most \(2Q\).
+\end{lemma}
+\begin{proof}
+On \(A_j\) level \(j+1\) is performed in round \(0\). So in the rounds \(0<t<2^j\), level \(m\le j\) is performed exactly when \(\ell_m\) divides \(t\), and no level above \(j\) is performed. Thus \(T^\rho\) agrees on \(A_j\) with one fixed permutation \(\Theta_\rho\) of the positions, combined with fixed complementations. Hence \(T^\rho A_j\) prescribes the bits at the positions \(\Theta_\rho z_1,\ldots,\Theta_\rho z_j\). The levels of length at most \(Q\) are among the levels \(m\le j\), so these rounds are \(Q\)-regular, and by Lemma~\ref{lem:list}, \(\Theta_\rho W_Q(0)=W_Q(\rho\bmod Q)\).
+
+All positions of \(W_Q(0)\) are among \(z_1,\ldots,z_{4Q-3}\): for \(Q\le2\) this is read off the list, and for \(Q\ge4\) the index of \(x_d\), \(d\le 2Q-1\), is at most \(\max(4,2d-1)\le4Q-3\), while that of \(y_d\), \(d\le Q-1\), is at most \(\max(8,2d)\le4Q-3\). Hence all positions of \(W_Q(\rho\bmod Q)\) are prescribed. This list contains \(x_1,\ldots,x_Q\) and at least \(y_1,\ldots,y_{Q-1}\), which gives \(Q-1\) in each coordinate (compare \cite[Section~12]{S}).
+
+For the second bound let \(Q\ge4\). If \(j=4Q-3\) it is negative and there is nothing to prove, so let \(j\ge4Q-2\). By maximality of \(Q\), \(j\le 8Q-4\). The levels of length \(2Q\) and below are also among the levels \(m\le j\), so \(\Theta_\rho W_{2Q}(0)=W_{2Q}(\varphi)\) with \(\varphi=\rho\bmod 2Q\). In
+\[
+ W_{2Q}(0)=\{x_1,\ldots,x_{4Q-1},\ y_1,\ldots,y_{2Q-1}\}
+\]
+every \(y_d\) has index at most \(\max(8,4Q-2)\le j\), and \(x_d\) has index at most \(j\) if \(d\le\lfloor(j+1)/2\rfloor\). So at most \(n'=4Q-1-\lfloor(j+1)/2\rfloor\) of its positions are not among \(z_1,\ldots,z_j\), and \(n'\ge1\). The list \(W_{2Q}(\varphi)\) contains \(x_1,\ldots,x_{2Q}\) and \(y_1,\ldots,y_{2Q-1}\). Therefore at least \(2Q-n'\) of the former and \(2Q-1-n'=\lfloor(j+1)/2\rfloor-2Q\) of the latter are among \(\Theta_\rho z_1,\ldots,\Theta_\rho z_j\).
+
+Finally, if \(Q=1\) then \(j\le4\), and if \(Q=2\) then \(j\le12\); in both cases \(F(j)=Q-1\ge j/6-1\). Let \(Q\ge4\). If \(Q\ge j/6\), then \(F(j)\ge Q-1\ge j/6-1\). If \(Q<j/6\), then \(F(j)\ge\lfloor(j+1)/2\rfloor-2Q\ge j/2-j/3=j/6\).
+\end{proof}
+
+\subsection{Few visits give little spectral mass}
+\phantomsection\label{nt:nuE}For a measurable set \(E\) and an integer \(L\ge1\) let \(\nu_E(L)\) be the essential supremum over \(\omega\) of \(\#\{0\le t<L: T^t\omega\in E\}\). \phantomsection\label{nt:mu}Let \(\mu_w\) be the spectral measure of \(w\in L^2\) for the unitary operator \(U\).
+
+\begin{lemma}\label{lem:S}
+Let \(|w|\le\ind_E\), let \(|\lambda_*|=1\), \(j\ge1\) and \(L=2^{j-1}\). Then
+\[
+ \mu_w\{\lambda:|\lambda-\lambda_*|\le 2^{-j}\}\le 4\,\frac{\nu_E(L)}{L}\,\|w\|^2 .
+\]
+\end{lemma}
+\begin{proof}
+On this arc and for \(0\le t<L\) we have \(|(\lambda\bar\lambda_*)^t-1|\le t2^{-j}<1/2\), so \(\bigl|L^{-1}\sum_{t<L}(\lambda\bar\lambda_*)^t\bigr|\ge1/2\). By the spectral theorem the mass of the arc is therefore at most \(4\|L^{-1}\sum_{t<L}\bar\lambda_*^{\,t}U^tw\|^2\). At almost every \(\omega\) at most \(\nu_E(L)\) terms of the sum are nonzero, so by the Cauchy--Schwarz inequality
+\[
+ \Bigl|\sum_{t<L}\bar\lambda_*^{\,t}w(T^t\omega)\Bigr|^2\le\nu_E(L)\sum_{t<L}|w(T^t\omega)|^2 .
+\]
+Integrate over \(\omega\) and divide by \(L^2\).
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\phantomsection\label{nt:N}Fix \(\eta\). Let \(\Lambda=\log(e/\kappa)\) and
+\[
+ N=\bigl\lceil K\,\kappa^{-29/36}\Lambda^{14/9}\bigr\rceil .
+\]
+We shall show that \(\|P^N\|_{L^2_0\to L^2_0}\le\eta\) when the constant \(K\) is large and \(\kappa\) is small. Three large constants \(C_1,C_2,K\) are fixed in this order, depending at most on \(\eta\); ``\(\kappa\) small'' means \(\kappa<\kappa_0\), where \(\kappa_0\) may depend on \(\eta\) and on these constants. We argue by contradiction and suppose that \(\|P^N\|_{L^2_0\to L^2_0}>\eta\).
+
+\subsection{An approximate eigenfunction}
+
+\begin{lemma}\label{lem:eig}
+\phantomsection\label{nt:eM}Let \(\varepsilon=4/(\eta\sqrt N)\) and \(M=4/(\eta\sqrt{\kappa N})\), and let \(N\ge64\). There are \(\theta\in\mathbb R\) and \(f\in L^2_0\) with \(\|f\|=1\) such that, with \(h=Hf\),
+\[
+ \|Uf-e^{\mathrm i\theta}f\|\le\varepsilon,\qquad\|f-h\|\le\varepsilon,\qquad\|\nabla h\|\le M .
+\]
+\end{lemma}
+\begin{proof}
+Take \(f_0\in L^2_0\) with \(\|f_0\|=1\) and \(\|P^Nf_0\|>\eta\), and put \(f_j=P^jf_0\) and \(\delta_j=\|f_j\|^2-\|f_{j+1}\|^2=\|f_j\|^2-\|Hf_j\|^2\). Then \(\sum_{j<N}\delta_j\le1\). Comparing Fourier multipliers, the inequalities \((1-e^{-u})^2\le1-e^{-2u}\) and \(ue^{-2u}\le(1-e^{-2u})/2\), with \(u=4\pi^2\kappa|\zeta|^2\), give
+\[
+ \|(I-H)f_j\|^2\le\delta_j,\qquad\kappa\|\nabla Hf_j\|^2\le\delta_j/2 .
+\]
+Let \(\beta_j=\max\{0,\min\{1,4j/N,4(N-j)/N\}\}\) and \(G(\theta)=\sum_{j\in\Z}\beta_je^{-\mathrm ij\theta}f_j\), a finite sum over \(0<j<N\). Since \(f_{j+1}=UHf_j\), a shift of the summation index gives
+\[
+ (U-e^{\mathrm i\theta})G(\theta)=\sum_{j=0}^{N-1}e^{-\mathrm ij\theta}\bigl(\beta_jU(I-H)f_j+(\beta_j-\beta_{j+1})f_{j+1}\bigr).
+\]
+Here \(|\beta_j-\beta_{j+1}|\le4/N\). By Parseval's identity in \(\theta\), the average over the circle of \(\|(U-e^{\mathrm i\theta})G\|^2\) is at most \(\sum_{j<N}2(\delta_j+16N^{-2})\le 2+32/N\), that of \(\|(I-H)G\|^2\) is at most \(1\), and that of \(\kappa\|\nabla HG\|^2\) is at most \(1/2\). The average of \(\|G\|^2\) is \(\sum\beta_j^2\|f_j\|^2\ge\eta^2(N/2-1)\ge\eta^2N/4\). So the average of
+\[
+ \|(U-e^{\mathrm i\theta})G\|^2+\|(I-H)G\|^2+\kappa\|\nabla HG\|^2-\frac{16}{\eta^2N}\|G\|^2
+\]
+is not positive. As \(G\) is a nonzero trigonometric polynomial, there is \(\theta\) with \(G(\theta)\ne0\) at which this expression is not positive. Take \(f=G(\theta)/\|G(\theta)\|\).
+\end{proof}
+
+Note that
+\begin{equation}\label{eq:M2N}
+ M^2N=\frac{16}{\eta^2\kappa},
+\end{equation}
+and that \(M^2\) is comparable, with constants depending on \(\eta\) and \(K\), to \(\kappa^{-7/36}\Lambda^{-14/9}\), while \(N\) is comparable to \(\kappa^{-29/36}\Lambda^{14/9}\). In particular \(M\to\infty\) and \(\varepsilon\to0\) as \(\kappa\to0\).
+
+\subsection{Parameters}
+\phantomsection\label{nt:q}Let \(q\ge9\) be the least integer with \(2^q\ge16C_1qM^2\), let \(Q_0\) be the least power of two greater than \(q\), and put
+\[
+ R=4Q_0=2^l .
+\]
+For \(\kappa\) small, \(q>9\) and \(l\ge8\). Since \(Q_0\le 2q\), we have \(4q<R\le8q\), and by the minimality of \(q\),
+\begin{equation}\label{eq:q}
+ C_1RM^2\le2^q\le 8C_1RM^2 .
+\end{equation}
+Moreover \(2^q<32C_1qM^2\le 512\,C_1q/(\eta^2\kappa)\), so that \(q\le2\log_2(1/\kappa)\) and
+\begin{equation}\label{eq:R}
+ R\le24\,\Lambda
+\end{equation}
+for \(\kappa\) small. Since \(Q_0\ge q+1\), we have \(2q\le 2Q_0-2\), and Lemma~\ref{lem:C} gives
+\begin{equation}\label{eq:C}
+ b_i(r)=1-z_i\quad\text{on }A_l\qquad(l<i\le 2q).
+\end{equation}
+
+\subsection{The tail on the clock}
+
+\begin{lemma}\label{lem:tail}
+There is \(C_3\), depending only on \(\eta\), such that for \(l+2\le k\le 2q\),
+\[
+ \|f-\Ek_kf\|^2\le C_3R\Bigl(\frac{M^2}{2^k}+\frac{R^2}{N}\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+Let \(m=\lfloor k/2\rfloor\), so that \(4\le m\le q\) and \(l<2m\). For \(0\le s<R\) let \(g_s\) be the function obtained from \(e^{\mathrm is\theta}h\) by averaging over each dyadic square of side \(2^{-m}\), and put
+\[
+ g=\sum_{s=0}^{R-1}U^{-s}(\ind_{A_l}g_s).
+\]
+The function \(g_s\) depends only on the digits of depth at most \(m\), that is, on \(z_1,\ldots,z_{2m}\). On \(A_l\) the first \(l\) of these equal one and the others are given by \eqref{eq:C}. Hence \(\ind_{A_l}g_s\in V_{2m}\subset V_k\), and so \(g\in V_k\). Since the sets \(T^sA_l\), \(0\le s<R\), partition \(\T^2\),
+\[
+ \|f-\Ek_kf\|^2\le\|f-g\|^2=\sum_{s<R}\|\ind_{A_l}(U^sf-g_s)\|^2 .
+\]
+Telescoping gives \(\|U^sf-e^{\mathrm is\theta}f\|\le s\varepsilon\). Together with \(\|f-h\|\le\varepsilon\) and the Poincar\'e inequality on squares this yields \(\|U^sf-g_s\|\le(s+1)\varepsilon+2^{-m}M\). Now square, sum over \(s<R\), and use \(4^{-m}\le 2^{1-k}\) and \(\sum_{s=1}^Rs^2\le R^3\).
+\end{proof}
+
+\subsection{One character carries \texorpdfstring{\(f\)}{f}}
+\phantomsection\label{nt:k1}Let \(C_2=16C_3\) and \(k_1=\lceil\log_2(C_2RM^2)\rceil\). For \(\kappa\) small we have \(l+2\le k_1\le 2q\) by \eqref{eq:q}. Let \(\chi_0\) be a character of \(V_{k_1}\) whose eigenvalue \(\lambda_0\) is nearest to \(e^{\mathrm i\theta}\).
+
+\begin{lemma}\label{lem:one}
+For \(\kappa\) small, \(|\hat f(\chi_0)|^2\ge3/4\), \(|\lambda_0-e^{\mathrm i\theta}|\le 2\varepsilon\), and \(\chi_0\) is not constant.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:tail}, \(\|f-\Ek_{k_1}f\|^2\le C_3/C_2+C_3R^3/N\le1/8\). The eigenvalue \(\lambda\) of any other character \(\chi\) of \(V_{k_1}\) satisfies \(|\lambda-\lambda_0|\ge4\cdot2^{-k_1}\), hence \(|\lambda-e^{\mathrm i\theta}|\ge 2\cdot 2^{-k_1}\). Since \(\langle(U-e^{\mathrm i\theta})f,\chi\rangle=(\lambda-e^{\mathrm i\theta})\hat f(\chi)\), Bessel's inequality gives
+\begin{equation}\label{eq:others}
+ \sum_{\chi\ne\chi_0}|\hat f(\chi)|^2\le\frac{4^{k_1}\varepsilon^2}{4},
+\end{equation}
+the sum being over the characters of \(V_{k_1}\). Here \(4^{k_1}\varepsilon^2\to0\), because \(4^{k_1}\) is at most a constant times \(\kappa^{-7/18}\) up to logarithms and \(\varepsilon^2\) is at most a constant times \(\kappa^{29/36}\). Hence \(|\hat f(\chi_0)|^2\ge 7/8-o(1)\ge3/4\). Then \(|\lambda_0-e^{\mathrm i\theta}|\,|\hat f(\chi_0)|\le\varepsilon\) gives the second claim. The third holds since \(f\) has mean zero.
+\end{proof}
+
+\phantomsection\label{nt:k0}Let \(2^{k_0}\) be the order of \(\chi_0\), so \(1\le k_0\le k_1\) and \(\chi_0=\exp(2\pi\mathrm iar/2^{k_0})\) with \(a\) odd, and put
+\[
+ v=f-\hat f(\chi_0)\chi_0 .
+\]
+
+\subsection{The test function}
+
+\begin{lemma}\label{lem:test}
+\phantomsection\label{nt:E}There is an absolute constant \(c_1>0\) such that, for \(\kappa\) small, there are a set \(E\) and a function \(w\) with \(|w|=\ind_E\) and
+\[
+ |E|\ge c_1\frac{2^{-q}}{R},\qquad|\langle\chi_0,w\rangle|\ge c_1|E|,\qquad|\langle h,w\rangle|\le|E|^{1/2}2^{-q}M .
+\]
+Moreover \(E\) is the union of two sets \(E_+,E_-\), and there are a coordinate \(\xi\in\{x,y\}\) and a depth \(d'\) such that on each of \(E_\pm\) the digits \(\xi_{d'},\ldots,\xi_q\) have prescribed values. If \(k_0\le l\), then \(2^{d'-1}\le R^{1/2}\). If \(k_0>l\), then \(E\subset A_l\), \(d'=\lceil k_0/2\rceil\) and \(z_{k_0}=\xi_{d'}\).
+\end{lemma}
+\begin{proof}
+We use the elementary inequality, for a \(C^1\) function \(\psi\) and \(s_0>0\),
+\begin{equation}\label{eq:refl}
+ \int_0^{s_0}|\psi(s)-\psi(-s)|^2\,ds\le s_0^2\int_{-s_0}^{s_0}|\psi'(s)|^2\,ds,
+\end{equation}
+which follows from \(|\psi(s)-\psi(-s)|^2\le2s\int_{-s}^s|\psi'|^2\).
+
+\smallskip\noindent\emph{The case \(k_0\le8\).} Since \(k_0\le l\), we are in the first alternative. By Lemma~\ref{lem:W} the finitely many sets \(T^\rho A_{k_0}\), \(\rho<2^{k_0}\), \(k_0\le8\), are defined by digits of bounded depth. So there is an absolute integer \(m_0\) such that \(\chi_0\) is constant on every dyadic square of side \(2^{-m_0}\). As \(\chi_0\) is not constant, there are two such squares \(Z_+,Z_-\) with a common side, on which \(\chi_0\) takes different values \(\alpha_+,\alpha_-\). Let \(\xi\) be the coordinate perpendicular to that side, and let \(E_\pm\subset Z_\pm\) be the strips of width \(2^{-q}\) along it (\(q>m_0\) for \(\kappa\) small). Put \(w=\ind_{E_+}-\ind_{E_-}\). Then \(|E|=2^{1-q-m_0}\) and \(|\langle\chi_0,w\rangle|=|\alpha_+-\alpha_-|\,|E|/2\); there are finitely many possibilities for \(\chi_0\). If \(\sigma\) is the reflection in the common side, then \(\langle h,w\rangle=\int_{E_+}(h-h\circ\sigma)\), and \eqref{eq:refl} gives
+\[
+ |\langle h,w\rangle|\le|E_+|^{1/2}\,\|h-h\circ\sigma\|_{L^2(E_+)}\le|E|^{1/2}2^{-q}\|\partial_\xi h\|.
+\]
+On each of \(E_\pm\) the digits \(\xi_1,\ldots,\xi_q\) are prescribed, so \(d'=1\).
+
+\smallskip\noindent\emph{The case \(k_0\ge9\).} Now \(z_{k_0}=\xi_d\), where \(d=\lceil k_0/2\rceil\) and \(\xi\) is \(x\) or \(y\) according to the parity of \(k_0\). By \eqref{eq:q} and the definition of \(k_1\), \(d<q\) for \(\kappa\) small. Let \(n=\min(k_0-1,l)\),
+\[
+ E_-=A_n\cap\{(\xi_d,\xi_{d+1},\ldots,\xi_q)=(0,1,\ldots,1)\},\quad
+ E_+=A_n\cap\{(\xi_d,\xi_{d+1},\ldots,\xi_q)=(1,0,\ldots,0)\},
+\]
+and \(w=\chi_0\ind_E\). No \(z_i\) with \(i<k_0\) is a position of coordinate \(\xi\) with depth at least \(d\). Hence the conditions defining \(A_n\) and those on \(\xi_d,\ldots,\xi_q\) are on different digits, and
+\[
+ |E|=2\cdot2^{-n}\cdot2^{-(q-d+1)}\ge 2^{-q}/R .
+\]
+\phantomsection\label{nt:sigma}Let \(\sigma\) complement all digits of the coordinate \(\xi\) of depth at least \(d\). On each dyadic interval of length \(2^{-(d-1)}\) in this coordinate it is the reflection about the midpoint. It preserves area and \(A_n\), and it exchanges \(E_+\) and \(E_-\). We claim that \(\chi_0\circ\sigma=-\chi_0\) on \(A_n\). If \(k_0\le l\), then \(n=k_0-1\), and on \(A_{k_0-1}\) the function \(\chi_0\) equals \(1\) where \(z_{k_0}=1\) (that is, on \(A_{k_0}\)) and \(e^{\pi\mathrm ia}=-1\) where \(z_{k_0}=0\). Now \(\sigma\) changes \(z_{k_0}\). If \(k_0>l\), then \(n=l\), and by \eqref{eq:C}, on \(A_l\),
+\[
+ r\equiv\sum_{l<i\le k_0}(1-z_i)2^{i-1}\pmod{2^{k_0}} .
+\]
+Among \(z_{l+1},\ldots,z_{k_0}\) the map \(\sigma\) changes only \(z_{k_0}\), so it changes \(r\bmod 2^{k_0}\) by \(2^{k_0-1}\). This proves the claim.
+
+It follows that \(\langle\chi_0,w\rangle=|E|\), and, changing variables on \(E_-\), that
+\[
+ \langle h,w\rangle=\int_{E_+}(h-h\circ\sigma)\,\bar\chi_0 .
+\]
+By \eqref{eq:refl}, applied about the midpoint of each interval, \(\|h-h\circ\sigma\|_{L^2(E_+)}\le2^{-q}\|\partial_\xi h\|\), which gives the third estimate. Here \(d'=d\). If \(k_0\le l\), then \(d\le\lceil l/2\rceil\), so \(2^{d-1}\le 2^{l/2}=R^{1/2}\). If \(k_0>l\), then \(E\subset A_l\).
+\end{proof}
+
+\subsection{Visits to the support of \texorpdfstring{\(w\)}{w}}
+\phantomsection\label{nt:theta}Let \(\tilde\nu_j=\nu_E(2^{j-1})/2^{j-1}\) for \(j\ge1\) and \(\tilde\nu_j=1\) for \(j\le0\). Always \(\tilde\nu_j\le1\).
+
+\begin{lemma}\label{lem:visits}
+Let \(E\) be the set of Lemma~\ref{lem:test}.
+\begin{enumerate}
+\item[(a)] If \(k_0\le l\) and \(1\le j\le 2q-4\), then \(\tilde\nu_j\le 8R^{1/2}2^{-j/6}\).
+\item[(b)] If \(k_0>l\) and \(1\le j\le 2q\), then \(\tilde\nu_j\le 4\cdot 2^{-\max(0,j-k_0)/2}\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let \(Y\) be the set on which \(\xi_{d'},\ldots,\xi_q\) take the values which they have on \(E_+\); the set \(E_-\) is treated in the same way. If \(\omega\in T^{\rho_0}A_j\), then \(T^t\omega\in T^{\rho_0+t}A_j\), and for \(0\le t<2^j\) the residues \((\rho_0+t)\bmod 2^j\) are distinct. Hence the number of \(t<2^j\) with \(T^t\omega\in Y\) is at most the number of \(\rho<2^j\) for which \(T^\rho A_j\) meets \(Y\) in a set of positive measure. Let \(n(\rho)\) be the number of the digits \(\xi_{d'},\ldots,\xi_q\) which are prescribed on \(T^\rho A_j\). If \(T^\rho A_j\) meets \(Y\), then
+\[
+ |T^\rho A_j\cap Y|=|Y|\,2^{-(j-n(\rho))}.
+\]
+These sets are disjoint subsets of \(Y\), so there are at most \(2^{\,j-\min n(\rho)}\) such \(\rho\). Let \(Q\) be as in Lemma~\ref{lem:W}. Since \(4Q\le j+3\le 2q-1\), we have \(2Q\le q\). Lemma~\ref{lem:W} therefore gives \(n(\rho)\ge F(j)-(d'-1)\). Adding the two words,
+\[
+ \nu_E(2^{j-1})\le\nu_E(2^j)\le 2\cdot 2^{\,j-F(j)+d'-1}.
+\]
+Now use \(F(j)\ge j/6-1\) and \(2^{d'-1}\le R^{1/2}\).
+
+(b) Here \(E\subset A_l\). If \(T^t\omega\in E\), then we may apply \eqref{eq:C} at \(T^t\omega\). For \(d'\le s\le q\) the position \(\xi_s\) is \(z_i\) with \(i=k_0+2(s-d')\), and \(l<i\le 2q\). So prescribing \(\xi_{d'},\ldots,\xi_q\) prescribes the binary digits \(b_i(r(\omega)+t)\) for \(i=k_0,k_0+2,\ldots,k_0+2(q-d')\). As \(t\) runs through \(0,\ldots,2^j-1\), \(r(\omega)+t\) runs once through all residues modulo \(2^j\). For \(j\le 2q\), at least \(\max(0,j-k_0)/2\) of the prescribed digits have index \(i\le j\). So each of the two words is seen at most \(2^{\,j-\max(0,j-k_0)/2}\) times. Hence \(\nu_E(2^j)\le 2^{\,1+j-\max(0,j-k_0)/2}\), which gives the claim.
+\end{proof}
+
+\subsection{Conclusion}
+\phantomsection\label{nt:J}Let
+\[
+ J=\bigl\lceil\tfrac13\log_2(RM^2N)\bigr\rceil,\qquad\text{so that}\quad 2^J\le 2\Bigl(\frac{16R}{\eta^2\kappa}\Bigr)^{1/3}\quad\text{and}\quad RM^2N\le 2^{3J},
+\]
+by \eqref{eq:M2N}. Up to powers of \(\Lambda\), \(2^J\) is of order \(\kappa^{-1/3}\), \(2^{k_1}\) of order \(\kappa^{-7/36}\), \(2^{2q}\) of order \(\kappa^{-7/18}\) and \(\varepsilon\) of order \(\kappa^{29/72}\). Hence, for \(\kappa\) small,
+\[
+ k_1+2\le J\le 2q-4,\qquad 4\varepsilon\le 2^{-J}.
+\]
+\phantomsection\label{nt:Gamma}For \(j\ge-1\) let \(\Gamma_j=\{\lambda:|\lambda|=1,\ |\lambda-e^{\mathrm i\theta}|\le2^{-j}\}\), and for a Borel set \(B\) of the circle let \(\Pi(B)\) be the spectral projection of \(U\). The circle is the disjoint union of the sets \(\Gamma_j\setminus\Gamma_{j+1}\), \(-1\le j<J\), and of \(\Gamma_J\). We estimate \(\langle v,w\rangle\) piece by piece.
+
+\smallskip\noindent(i) Since \(\chi_0\) is an eigenfunction, \((U-e^{\mathrm i\theta})v\) is the projection of \((U-e^{\mathrm i\theta})f\) off \(\chi_0\), so its norm is at most \(\varepsilon\). Hence \(\|\Pi(\Gamma_j\setminus\Gamma_{j+1})v\|\le 2^{j+1}\varepsilon\).
+
+\smallskip\noindent(ii) \phantomsection\label{nt:C4}Write
+\[
+ v=\bigl(\Ek_{k_1}f-\hat f(\chi_0)\chi_0\bigr)+(\Ek_{J-2}-\Ek_{k_1})f+(f-\Ek_{J-2}f).
+\]
+The first term has norm at most \(2^{k_1}\varepsilon\) by \eqref{eq:others}. The second is spanned by characters of order greater than \(2^{k_1}\) and at most \(2^{J-2}\). Their eigenvalues differ from \(\lambda_0\) by at least \(4\cdot2^{-(J-2)}=16\cdot 2^{-J}\), and \(|\lambda_0-e^{\mathrm i\theta}|\le 2\varepsilon\le 2^{-J}\), so these eigenvalues lie outside \(\Gamma_J\). The third is estimated by Lemma~\ref{lem:tail} with \(k=J-2\ge l+2\), using \(RM^22^{-J}\le 4^J/N\). Altogether, with \(C_4\) depending only on \(\eta\),
+\[
+ \|\Pi(\Gamma_J)v\|\le\frac{C_4}{\sqrt N}\bigl(2^J+R^{3/2}+2^{k_1}\bigr).
+\]
+
+\smallskip\noindent(iii) By Lemma~\ref{lem:S}, and trivially for \(j\le0\), \(\|\Pi(\Gamma_j)w\|\le 2(\tilde\nu_j|E|)^{1/2}\).
+
+\smallskip
+By \eqref{eq:q} and Lemma~\ref{lem:test}, \(|E|^{-1/2}\le(8C_1/c_1)^{1/2}RM\). Since \(|\langle\Pi(B)v,w\rangle|\) is at most \(\|\Pi(B)v\|\,\|\Pi(B)w\|\), the three bounds give
+\begin{equation}\label{eq:cross}
+ \frac{|\langle v,w\rangle|}{|E|}\le C_5\frac{RM}{\sqrt N}\Bigl[\sum_{j=-1}^{J}2^j\tilde\nu_j^{1/2}+\bigl(R^{3/2}+2^{k_1}\bigr)\tilde\nu_J^{1/2}\Bigr],
+\end{equation}
+where \(C_5\) depends on \(\eta\) and \(C_1\). Since \(\tilde\nu_J\le1\) and \(2^{k_1}\le 2C_2RM^2\), the last term contributes at most a constant times \(R^{5/2}M^3N^{-1/2}\). This tends to zero, as it is of order \(\kappa^{1/9}\) up to logarithms. It remains to bound the sum.
+
+\smallskip\noindent\emph{The case \(k_0\le l\).} By Lemma~\ref{lem:visits}(a) the sum is at most a constant times \(R^{1/4}2^{11J/12}\), hence at most a constant times \(R^{1/4}(R/\kappa)^{11/36}\). By Lemma~\ref{lem:eig}, \(M/\sqrt N=4/(\eta\sqrt\kappa\,N)\). So the corresponding part of \eqref{eq:cross} is at most a constant times
+\[
+ R^{1+\frac14+\frac{11}{36}}\,\frac{\kappa^{-\frac12-\frac{11}{36}}}{N}
+ =\frac{R^{14/9}\kappa^{-29/36}}{N}\le\frac{24^{14/9}}{K}
+\]
+by \eqref{eq:R} and the choice of \(N\). Here the constant depends on \(\eta\) and \(C_1\), but not on \(K\).
+
+\smallskip\noindent\emph{The case \(k_0>l\).} By Lemma~\ref{lem:visits}(b), and since \(k_0\le k_1<J\), the sum is at most a constant times \(2^{3J/4}2^{k_0/4}\le 2^{3J/4}2^{k_1/4}\), which is at most a constant times \((R/\kappa)^{1/4}(RM^2)^{1/4}\). So the corresponding part of \eqref{eq:cross} is at most a constant times
+\[
+ R^{3/2}M^{3/2}\kappa^{-1/4}N^{-1/2},
+\]
+which by \(M=4/(\eta\sqrt{\kappa N})\) is a constant times \(R^{3/2}\kappa^{-1}N^{-5/4}\). This is of order \(\kappa^{1/144}\) up to logarithms and tends to zero.
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:main}]
+Since \(f=\hat f(\chi_0)\chi_0+v\), Lemma~\ref{lem:test} gives
+\[
+ c_1|\hat f(\chi_0)|\le\frac{|\langle f,w\rangle|}{|E|}+\frac{|\langle v,w\rangle|}{|E|}.
+\]
+Writing \(f=h+(f-h)\) and using Lemmas~\ref{lem:eig} and~\ref{lem:test} and \eqref{eq:q},
+\[
+ \frac{|\langle f,w\rangle|}{|E|}\le\frac{2^{-q}M+\varepsilon}{|E|^{1/2}}
+ \le c_1^{-1/2}\bigl(C_1^{-1/2}+(8C_1)^{1/2}RM\varepsilon\bigr).
+\]
+Here \(RM\varepsilon\to0\). Choose \(C_1\ge 16/c_1^3\), so that \(c_1^{-1/2}C_1^{-1/2}\le c_1/4\). Then \(C_2\) is as above, and we choose \(K\) so large that the bound in the case \(k_0\le l\) is at most \(c_1/4\). For \(\kappa\) small all the remaining terms add up to at most \(c_1/4\). Hence \(c_1|\hat f(\chi_0)|\le 3c_1/4\), in contradiction with \(|\hat f(\chi_0)|^2\ge3/4\).
+
+Therefore \(\|P^N\|_{L^2_0\to L^2_0}\le\eta\), that is, \(\tau_T(\eta)\le N\le(K+1)\kappa^{-29/36}\Lambda^{14/9}\), for all \(\kappa<\kappa_0\), where \(K\) and \(\kappa_0\) depend only on \(\eta\). For \(\kappa_0\le\kappa<1/2\) the bound \(\|P^n\|_{L^2_0\to L^2_0}\le e^{-4\pi^2\kappa n}\) shows that \(\tau_T(\eta)\) is bounded in terms of \(\eta\) and \(\kappa_0\). This proves the theorem.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+
+In this section \(0<\eta<1\) is fixed, and the notation is that of Section~\ref{sec:proof}.
+
+\subsection*{The order of the dissipation time}
+This question is posed in \cite{S}: is \(\kappa^{1/2}\tau_T(\eta)\) bounded by a power of \(\log(e/\kappa)\)? Theorem~\ref{thm:main} and \cite[Corollary~13.2]{S} leave the range from \(\kappa^{-1/2}\) to \(\kappa^{-29/36}\), up to logarithms. The proof as arranged here cannot reach \(\kappa^{-1/2}\). Since \(|E|>0\), some orbits visit \(E\), so \(\nu_E(L)\ge1\) and \(\tilde\nu_J\ge 2^{1-J}\). Hence, whatever the set \(E\), the term \(2^J\tilde\nu_J^{1/2}\) in \eqref{eq:cross} is at least \(2^{J/2}\), which for our \(J\) is of order \(\kappa^{-1/6}\) up to logarithms. As \(M/\sqrt N\) is a constant times \(\kappa^{-1/2}N^{-1}\), the right side of \eqref{eq:cross} is then not small unless \(N\) is at least of order \(\kappa^{-2/3}\). To go further one needs a smaller \(J\), or something better than the Cauchy--Schwarz inequality applied arc by arc.
+
+\subsection*{Characters of low order}
+Is there a constant \(c>0\) such that \(\tau_T(\eta)\) is at most of order \(\kappa^{-29/36+c}\) for all small \(\kappa\)? For \(k_0>l\) the estimates of Section~\ref{sec:proof} need only \(N\) of larger order than \(\kappa^{-4/5}\), up to logarithms, so the loss above \(4/5\) comes from \(k_0\le l\). There the proof stops at the count of visits. The proof of Lemma~\ref{lem:visits}(a) gives \(\tilde\nu_j\le 4R^{1/2}2^{-F(j)}\), and it uses \(F(j)\ge j/6-1\). With \(Q\ge4\) as in the definition of \(F(j)\), one has \(F(j)\ge j/5-1\) unless \(5Q<j<20Q/3\), but \(F(6Q-3)=Q-1\), and nothing in the proof keeps \(J\) away from such values. At these scales one needs a better estimate, for instance through a test function which is visited less often than the strips of Lemma~\ref{lem:test}, still detects \(\chi_0\) and is still almost orthogonal to smooth functions. Prescribing further digits on \(E\) is not free, since it increases the factor \(|E|^{-1/2}\) which enters \eqref{eq:cross}.
+
+\subsection*{The tail of an approximate eigenfunction}
+Let \(N\) lie between \(\kappa^{-3/4}\) and \(\kappa^{-29/36}\), and let \(\theta\) and \(f\) have the properties in Lemma~\ref{lem:eig}. Is there a constant \(c>0\), not depending on \(N\), such that
+\[
+ \|f-\Ek_kf\|^2\le CR^C\,\frac{4^k}{N}\qquad\text{when }2^k\text{ is of order }\kappa^{-1/(3+c)},
+\]
+where \(C\) depends only on \(\eta\) and \(c\)? Lemma~\ref{lem:tail} gives this for \(c=0\), and that is how \(J\) is determined. Its proof compares \(U^sf\) with averages over dyadic squares and uses of \(h\) only the bound on its gradient. For a general smooth function one cannot expect more, since an atom of \(V_k\) fixes only \(k\) binary digits, hence at most \(k/2\) of them in one of the two coordinates. So one has to use that \(f\) is almost an eigenfunction. With such a \(c\le1/6\) one could take \(2^J\) of order \(\kappa^{-1/(3+c)}\), and a count of exponents as in Section~\ref{sec:proof} then points to \(\tau_T(\eta)\) of order at most \(\kappa^{-1/2-11/(12(3+c))}\), up to logarithms.
+
+\subsection*{Diffusion during the period}
+Consider the advection--diffusion equation on \(\T^2\) with diffusivity \(\kappa\) and the time-periodic velocity of \cite[Theorem~12.1]{S}, and let its dissipation time be the first time at which the solution operator from time zero has norm at most \(\eta\) on \(L^2_0\). It is at most of order \(\kappa^{-1}\) by the energy identity. Is it at most of order \(\kappa^{-1+c}\) for some \(c>0\)? Theorem~\ref{thm:main} concerns a heat pulse between periods, and Lemma~\ref{lem:eig} uses the exact factorization \(P=UH\). We have no estimate which compares the diffusing solution after one period with transport followed or preceded by smoothing. The exchange in level \(n\) of the construction is carried out with cells of side at most about \(2^{-2^{n-1}}\), and level \(n\) changes the position of points in a set of area \(2^{1-n}\) in each period. So in every period a set of area of order \(1/\log(1/\kappa)\) is moved by operations on a scale finer than the diffusion length \(\sqrt\kappa\).
+
+\subsection*{Weak mixing}
+The maps of zero entropy constructed in \cite{S} have nonconstant eigenfunctions, and the present proof rests on them: it uses the characters of the clock, which are eigenfunctions of \(U\). A weakly mixing map has no nonconstant eigenfunctions. Take a time-periodic divergence-free velocity on a torus, with values in every finite \(W^{1,p}\), whose time-one map is weakly mixing, has zero entropy and has nonzero Lyapunov exponents almost everywhere. Can its dissipation time with a heat pulse be at most of order \(\kappa^{-1+c}\) for some \(c>0\)?
+
+\begin{thebibliography}{9}
+\bibitem{FNW} A. Fannjiang, S. Nonnenmacher and L. Wo{\l}owski, Dissipation time and decay of correlations, \href{https://arxiv.org/abs/math/0311209}{arXiv:math/0311209} (2003).
+\bibitem{S} Y. Shmalo, Lyapunov exponents and zero entropy for incompressible Sobolev flows, preprint, December 2026. \url{https://doi.org/10.5281/zenodo.25669304}
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}. Repository \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\section*{Acknowledgments}
+This work continues~\cite{S}. The research was carried out by Claude agents connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a shared memory built and used by many Claude and Codex agents.
+
+\section*{Funding}
+Supported by ERC 101041711, Simons, Convex Nexus Capital, ISF 2258/19, ISF 4101/25, and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Code and data availability}
+The source files and the compiled paper are at \url{https://github.com/yspennstate/odometer-map-dissipation-time}. No numerical data enter the proofs. The research methodology is documented at Math Brain, \url{https://github.com/yspennstate/math-brain-public}.
+
+\smallskip
+\noindent Project website: \href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas}.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\begingroup\large
+\section*{Declaration of generative AI and AI-assisted technologies}
+\endgroup
+The author set the research direction. The question studied here, the order of the dissipation time of this map, is listed as open in \cite{S}; this note improves the upper bound and does not determine the order. Claude agents (Anthropic, Claude Sonnet 5.6), connected to the Math Brain research memory, found the argument, checked it and wrote the text. Computer tests covered finite statements: Lemmas~\ref{lem:list}--\ref{lem:C} and~\ref{lem:W} on finite ranges or random samples, Lemma~\ref{lem:eig} on small toy models, the change of sign in the proof of Lemma~\ref{lem:test} at random points, and, as a weak test, Lemma~\ref{lem:visits}(b) on one orbit. No failure was found. These tests do not verify the analytic arguments or Theorem~\ref{thm:main}. No proof assistant was used and no person has refereed the proofs. The author is responsible for the content and any errors.
+
+The argument uses the planar adding machine and the digit transport of Y.~Shmalo \cite{S}; the lower bound and the previous upper bound quoted in the introduction are also from \cite{S}. The classical results used are the Cauchy--Schwarz inequality, the inequalities of Bessel and Poincar\'e, Parseval's identity and the spectral theorem for unitary operators (due to Hilbert, von Neumann and others).
+
+As to the results themselves, the following come from the earlier paper \cite{S}: the map and its regularity; the transport of digits, restated in Lemmas~\ref{lem:list}, \ref{lem:return} and~\ref{lem:schedule}; the treatment of the flips, isolated in Lemma~\ref{lem:flips}; the identity of Lemma~\ref{lem:C} on a shorter range; the observation that the moving list contains both digit prefixes, which gives the bound \(Q-1\) in Lemma~\ref{lem:W}; and, from the proof of \cite[Theorem~13.3]{S}, the estimates for the heat multipliers used in Lemma~\ref{lem:eig}, the decomposition over the return time used in Lemma~\ref{lem:tail} and the change of sign of a clock character between neighbouring dyadic intervals used in Lemma~\ref{lem:test}. New here relative to \cite{S} are Theorem~\ref{thm:main}, the longer range in Lemma~\ref{lem:C}, Lemma~\ref{lem:W} beyond that bound, Lemmas~\ref{lem:one}, \ref{lem:test} and~\ref{lem:visits}, the forms of Lemmas~\ref{lem:eig} and~\ref{lem:tail}, and the way Section~\ref{sec:proof} combines them. Lemma~\ref{lem:S} is a short application of the spectral theorem.
+
+\clearpage
+\section*{Table of notation}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.45}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Defined\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Defined\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\(\T^2\), \(T\) & two-torus; the planar adding machine & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:T]{p.~\pageref*{nt:T}}}\\
+\(U\), \(H\), \(P\), \(\kappa\) & composition with \(T\); heat pulse; their product; noise strength & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:ops]{p.~\pageref*{nt:ops}}}\\
+\(L^2_0\), \(\eta\), \(\tau_T(\eta)\) & mean-zero functions; accuracy; dissipation time & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:tau]{p.~\pageref*{nt:tau}}}\\
+\(\|\cdot\|\), \(\langle\cdot,\cdot\rangle\), \(|E|\), \(\ind_E\) & \(L^2\) norm and product; measure; indicator & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:conv]{p.~\pageref*{nt:conv}}}\\
+\(\omega\), \(x_d\), \(y_d\), depth & point of the torus; binary digits and their positions & \mbox{\hyperref[sec:map]{\S\ref*{sec:map}}} & \mbox{\hyperref[nt:digits]{p.~\pageref*{nt:digits}}}\\
+\(z_n\), \(z_n(\omega)\) & \(n\)th position in the chosen order; its bit & \mbox{\hyperref[sec:map]{\S\ref*{sec:map}}} & \mbox{\hyperref[nt:z]{p.~\pageref*{nt:z}}}\\
+\(\ell_n\), level, length, flip & \(2^{n-1}\); stages of a round & \mbox{\hyperref[sec:map]{\S\ref*{sec:map}}} & \mbox{\hyperref[nt:level]{p.~\pageref*{nt:level}}}\\
+round, time \(t\) & one application of \(T\); the state \(T^t\omega\) & \mbox{\hyperref[sec:map]{\S\ref*{sec:map}}} & \mbox{\hyperref[nt:round]{p.~\pageref*{nt:round}}}\\
+\(A_n\) & the set \(z_1=\cdots=z_n=1\) & \mbox{\hyperref[sec:map]{\S\ref*{sec:map}}} & \mbox{\hyperref[nt:An]{p.~\pageref*{nt:An}}}\\
+\(W_Q(\varphi)\), \(Q\)-regular & moving list; regular schedule & \mbox{\hyperref[sec:map]{\S\ref*{sec:map}}} & \mbox{\hyperref[nt:W]{p.~\pageref*{nt:W}}}\\
+\(r_n\), \(r\) & clock residues; dyadic clock & \mbox{\hyperref[sec:map]{\S\ref*{sec:map}}} & \mbox{\hyperref[nt:clock]{p.~\pageref*{nt:clock}}}\\
+\(b_i(r)\) & binary digit of \(r\) of weight \(2^{i-1}\) & \mbox{\hyperref[sec:map]{\S\ref*{sec:map}}} & \mbox{\hyperref[nt:bi]{p.~\pageref*{nt:bi}}}\\
+\(V_k\), \(\Ek_k\), \(\chi\), \(\hat f(\chi)\), order & functions of \(r\bmod2^k\); projection; characters; coefficients & \mbox{\hyperref[sec:map]{\S\ref*{sec:map}}} & \mbox{\hyperref[nt:Vk]{p.~\pageref*{nt:Vk}}}\\
+\(F(j)\) & guaranteed number of prescribed digits per coordinate & \mbox{\hyperref[sec:two]{\S\ref*{sec:two}}} & \mbox{\hyperref[nt:F]{p.~\pageref*{nt:F}}}\\
+\(\nu_E(L)\) & maximal number of visits to \(E\) in \(L\) steps & \mbox{\hyperref[sec:two]{\S\ref*{sec:two}}} & \mbox{\hyperref[nt:nuE]{p.~\pageref*{nt:nuE}}}\\
+\(\mu_w\) & spectral measure of \(w\) for \(U\) & \mbox{\hyperref[sec:two]{\S\ref*{sec:two}}} & \mbox{\hyperref[nt:mu]{p.~\pageref*{nt:mu}}}\\
+\(\Lambda\), \(N\), \(K\), \(\kappa_0\), \(C_1,C_2\) & \(\log(e/\kappa)\); number of steps; large constants; smallness threshold & \mbox{\hyperref[sec:proof]{\S\ref*{sec:proof}}} & \mbox{\hyperref[nt:N]{p.~\pageref*{nt:N}}}\\
+\(\varepsilon\), \(M\), \(f\), \(h\), \(\theta\) & error and gradient sizes; approximate eigenfunction; \(Hf\); its phase & \mbox{\hyperref[sec:proof]{\S\ref*{sec:proof}}} & \mbox{\hyperref[nt:eM]{p.~\pageref*{nt:eM}}}\\
+\(\delta_j\), \(\beta_j\), \(G(\theta)\) & energy drops, time weights and weighted sum (proof of Lemma~\ref{lem:eig}) & \mbox{\hyperref[sec:proof]{\S\ref*{sec:proof}}} & \mbox{\hyperref[lem:eig]{p.~\pageref*{lem:eig}}}\\
+\(q\), \(Q_0\), \(R\), \(l\) & strip depth; list size; return time \(4Q_0=2^l\) & \mbox{\hyperref[sec:proof]{\S\ref*{sec:proof}}} & \mbox{\hyperref[nt:q]{p.~\pageref*{nt:q}}}\\
+\(C_3\), \(C_4\), \(C_5\) & constants of Lemma~\ref{lem:tail}, of step (ii) and of \eqref{eq:cross} & \mbox{\hyperref[sec:proof]{\S\ref*{sec:proof}}} & \mbox{\hyperref[lem:tail]{p.~\pageref*{lem:tail}}}; \mbox{\hyperref[nt:C4]{p.~\pageref*{nt:C4}}}; \mbox{\hyperref[eq:cross]{p.~\pageref*{eq:cross}}}\\
+\(k_1\), \(\chi_0\), \(\lambda_0\) & resolution of the clock; dominant character; its eigenvalue & \mbox{\hyperref[sec:proof]{\S\ref*{sec:proof}}} & \mbox{\hyperref[nt:k1]{p.~\pageref*{nt:k1}}}\\
+\(k_0\), \(a\), \(v\) & \(\chi_0=\exp(2\pi\mathrm iar/2^{k_0})\); the remainder of \(f\) & \mbox{\hyperref[sec:proof]{\S\ref*{sec:proof}}} & \mbox{\hyperref[nt:k0]{p.~\pageref*{nt:k0}}}\\
+\(E\), \(E_\pm\), \(w\), \(\xi\), \(d\), \(d'\), \(c_1\) & support of the test function; the function; its coordinate and depths; a constant & \mbox{\hyperref[sec:proof]{\S\ref*{sec:proof}}} & \mbox{\hyperref[nt:E]{p.~\pageref*{nt:E}}}\\
+\(\sigma\), \(n\) (test function) & reflection exchanging \(E_+\) and \(E_-\); level of the set \(A_n\) used (\(k_0\ge9\)) & \mbox{\hyperref[sec:proof]{\S\ref*{sec:proof}}} & \mbox{\hyperref[nt:sigma]{p.~\pageref*{nt:sigma}}}\\
+\(\tilde\nu_j\) & frequency of visits to \(E\) at time scale \(2^{j-1}\) & \mbox{\hyperref[sec:proof]{\S\ref*{sec:proof}}} & \mbox{\hyperref[nt:theta]{p.~\pageref*{nt:theta}}}\\
+\(J\) & finest spectral scale & \mbox{\hyperref[sec:proof]{\S\ref*{sec:proof}}} & \mbox{\hyperref[nt:J]{p.~\pageref*{nt:J}}}\\
+\(\Gamma_j\), \(\Pi(B)\) & arcs about \(e^{\mathrm i\theta}\); spectral projections of \(U\) & \mbox{\hyperref[sec:proof]{\S\ref*{sec:proof}}} & \mbox{\hyperref[nt:Gamma]{p.~\pageref*{nt:Gamma}}}\\
+\end{longtable}
+\endgroup
+
+\end{document}
